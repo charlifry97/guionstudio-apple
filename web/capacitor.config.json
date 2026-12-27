@@ -1,0 +1,9 @@
+{
+  "appId": "com.carlos.guionstudio",
+  "appName": "GuionStudio",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

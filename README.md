@@ -1,0 +1,16 @@
+# GuionStudio para iPhone, iPad y Mac
+
+Versión para Apple de [GuionStudio](https://github.com/charlifry97/GuionStudio), el editor de
+guiones audiovisuales. Es el mismo programa que en el PC y en Android, empaquetado con
+Capacitor como app de iOS; en un Mac con Apple Silicon se abre con la interfaz de PC.
+
+- Escribe guiones con formato profesional, Historia, Escaleta, Medias y Carpeta madre.
+- Exporta a PDF, Word, Final Draft, Fountain, HTML, RTF y texto.
+- Los proyectos quedan en la app **Archivos** › En mi iPhone › GuionStudio.
+
+**Estado:** proyecto de Xcode listo, aún sin probar en un dispositivo Apple real. La
+Sincronización LAN todavía no está disponible en iOS.
+
+Cómo compilarla e instalarla (hace falta un Mac con Xcode): [LEEME.md](LEEME.md).
+
+Licencia: GPL-3.0 o posterior (ver `COPYING`).

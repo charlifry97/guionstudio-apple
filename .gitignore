@@ -1,0 +1,19 @@
+# Se generan con ./sincronizar.sh (copias del programa de escritorio y compilación)
+web/node_modules/
+web/dist/
+web/src/
+web/public/
+web/index.html
+web/tsconfig.json
+web/vite.config.ts
+
+# Xcode
+web/ios/App/build/
+web/ios/App/Pods/
+web/ios/App/output/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Sistema
+.DS_Store

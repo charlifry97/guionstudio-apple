@@ -1,0 +1,35 @@
+/* Solo en la app de iPhone, iPad y Mac (clase gs-ios, que pone index.html).
+   La vista web ocupa toda la pantalla (viewport-fit=cover, contentInset «never»);
+   aquí se deja libre la zona del notch / isla dinámica, la barra de inicio y los
+   bordes redondeados en horizontal. */
+html.gs-ios,
+html.gs-ios body,
+html.gs-ios #root {
+  height: 100%;
+}
+html.gs-ios body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overscroll-behavior: none;
+}
+html.gs-ios #root .h-screen {
+  height: 100% !important;
+}
+html.gs-ios #root .w-screen {
+  width: 100% !important;
+}
+
+/* Elementos fijos a la pantalla, que no respetan el relleno del body */
+html.gs-ios.gs-phone [role='status'][aria-live] {
+  bottom: calc(4.25rem + env(safe-area-inset-bottom)) !important;
+}
+html.gs-ios.gs-phone main .gs-glass-toolbar.border-t .gs-glass-popover {
+  bottom: calc(3.75rem + env(safe-area-inset-bottom)) !important;
+  max-height: calc(60dvh - env(safe-area-inset-top));
+}
+html.gs-ios.gs-phone .gs-edge-tab:not([hidden]) {
+  margin-left: env(safe-area-inset-left);
+  margin-right: env(safe-area-inset-right);
+}
