@@ -2,7 +2,9 @@
 
 Versión para Apple de [GuionStudio](https://github.com/charlifry97/GuionStudio), el editor de
 guiones audiovisuales. Es el mismo programa que en el PC y en Android, empaquetado con
-Capacitor como app de iOS; en un Mac con Apple Silicon se abre con la interfaz de PC.
+Capacitor como app de iOS.
+
+**¿Para Mac?** Usa mejor el `.dmg` de [GuionStudio para Mac](https://github.com/charlifry97/GuionStudio/releases/latest): se instala arrastrándolo a Aplicaciones, sin Xcode.
 
 - Escribe guiones con formato profesional, Historia, Escaleta, Medias y Carpeta madre.
 - Exporta a PDF, Word, Final Draft, Fountain, HTML, RTF y texto.

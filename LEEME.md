@@ -59,6 +59,10 @@ También puedes probarla sin dispositivo en el **simulador** de iPhone o iPad qu
 
 ## Usarla en el Mac
 
+Lo más sencillo es la versión de escritorio para Mac: el `.dmg` de
+[GuionStudio](https://github.com/charlifry97/GuionStudio/releases/latest), que se instala sin Xcode.
+Si prefieres esta app de iPad en el Mac:
+
 Hay dos maneras; la primera no necesita cambiar nada:
 
 - **App de iPad en un Mac con Apple Silicon (M1 o posterior)** — recomendada. El proyecto ya lo
