@@ -7,9 +7,9 @@ Capacitor como app de iOS; en un Mac con Apple Silicon se abre con la interfaz d
 - Escribe guiones con formato profesional, Historia, Escaleta, Medias y Carpeta madre.
 - Exporta a PDF, Word, Final Draft, Fountain, HTML, RTF y texto.
 - Los proyectos quedan en la app **Archivos** › En mi iPhone › GuionStudio.
+- Sincronización LAN con el PC por wifi o punto de acceso personal, como en Android.
 
-**Estado:** proyecto de Xcode listo, aún sin probar en un dispositivo Apple real. La
-Sincronización LAN todavía no está disponible en iOS.
+**Estado:** proyecto de Xcode listo, aún sin probar en un dispositivo Apple real.
 
 **Descarga:** en [Releases](https://github.com/charlifry97/guionstudio-apple/releases/latest), el
 proyecto de Xcode ya preparado (`GuionStudio-Apple-<versión>-Xcode.zip`). Ábrelo en un Mac

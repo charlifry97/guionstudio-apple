@@ -22,7 +22,35 @@ setKey('UIFileSharingEnabled', '<true/>');
 setKey('LSSupportsOpeningDocumentsInPlace', '<true/>');
 // La app abre y guarda sus propios archivos; no usa la red salvo la página local
 setKey('ITSAppUsesNonExemptEncryption', '<false/>');
+// Sincronización LAN: iOS pide permiso para buscar el PC en la red local, y el servidor
+// del PC habla HTTP sin cifrar (solo en la red local, con código de emparejamiento)
+setKey(
+  'NSLocalNetworkUsageDescription',
+  '<string>GuionStudio busca tu PC en la red local para sincronizar la Carpeta madre.</string>'
+);
+if (!xml.includes('<key>NSAppTransportSecurity</key>')) {
+  xml = xml.replace(
+    /<\/dict>\s*<\/plist>\s*$/,
+    '\t<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSAllowsArbitraryLoads</key>\n\t\t<true/>\n\t</dict>\n</dict>\n</plist>\n'
+  );
+}
 fs.writeFileSync(plist, xml);
+
+// Módulo nativo propio (GsLan: Sincronización LAN y miniaturas de Medias), como el de Android
+const swiftFiles = ['GsLanPlugin.swift', 'MainViewController.swift'];
+for (const f of swiftFiles) fs.copyFileSync(path.join(__dirname, 'recursos', 'ios', f), path.join(appDir, f));
+// La app arranca con MainViewController, que registra el módulo
+const scene = path.join(appDir, 'SceneDelegate.swift');
+if (fs.existsSync(scene)) {
+  fs.writeFileSync(scene, fs.readFileSync(scene, 'utf8').replace(/rootViewController = CAPBridgeViewController\(\)/, 'rootViewController = MainViewController()'));
+}
+const board = path.join(appDir, 'Base.lproj', 'Main.storyboard');
+if (fs.existsSync(board)) {
+  fs.writeFileSync(
+    board,
+    fs.readFileSync(board, 'utf8').replace('customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="MainViewController" customModule="App" customModuleProvider="target"')
+  );
+}
 
 // Icono: Capacitor usa un único PNG de 1024 px
 const iconSet = path.join(appDir, 'Assets.xcassets', 'AppIcon.appiconset');
@@ -44,12 +72,29 @@ if (fs.existsSync(splashSet) && fs.existsSync(splash)) {
 const pbx = path.join(appDir, '..', 'App.xcodeproj', 'project.pbxproj');
 if (fs.existsSync(pbx)) {
   let proj = fs.readFileSync(pbx, 'utf8');
+  // Los archivos Swift del módulo propio, en el grupo App y en la fase de compilación
+  swiftFiles.forEach((f, i) => {
+    if (proj.includes(`/* ${f} */`)) return;
+    const ref = `6A5C0DE0${String(i * 2).padStart(16, '0')}`;
+    const build = `6A5C0DE0${String(i * 2 + 1).padStart(16, '0')}`;
+    proj = proj
+      .replace(
+        '/* Begin PBXBuildFile section */\n',
+        `/* Begin PBXBuildFile section */\n\t\t${build} /* ${f} in Sources */ = {isa = PBXBuildFile; fileRef = ${ref} /* ${f} */; };\n`
+      )
+      .replace(
+        '/* Begin PBXFileReference section */\n',
+        `/* Begin PBXFileReference section */\n\t\t${ref} /* ${f} */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ${f}; sourceTree = "<group>"; };\n`
+      )
+      .replace(/(\n(\t+)[0-9A-F]{24} \/\* AppDelegate\.swift \*\/,)/, `$1\n$2${ref} /* ${f} */,`)
+      .replace(/(\n(\t+)[0-9A-F]{24} \/\* AppDelegate\.swift in Sources \*\/,)/, `$1\n$2${build} /* ${f} in Sources */,`);
+  });
   if (!proj.includes('SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD')) {
     proj = proj.replace(
       /(\n(\t+)TARGETED_DEVICE_FAMILY = "1,2";)/g,
       '$1\n$2SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;',
     );
-    fs.writeFileSync(pbx, proj);
   }
+  fs.writeFileSync(pbx, proj);
 }
-console.log('Ajustes de iOS aplicados (Archivos, nombre, icono y Mac)');
+console.log('Ajustes de iOS aplicados (Archivos, nombre, icono, red local, módulo GsLan y Mac)');

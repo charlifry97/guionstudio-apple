@@ -82,14 +82,22 @@ Todo se guarda en la carpeta Documentos de la app:
 Para pasar archivos entre el PC y el iPhone: copia la carpeta del proyecto con la app Archivos,
 iCloud Drive, AirDrop o un cable.
 
-## Lo que todavía no está
+## Sincronización LAN
 
-- **Sincronización LAN**: en Android usa un módulo nativo propio (`GsLanPlugin.java`). En iOS
-  haría falta escribir su equivalente en Swift; mientras tanto, la app muestra un aviso y los
-  archivos se pasan con Archivos o AirDrop.
+Igual que en Android: en el PC abre Carpeta madre › Sincronización LAN; en el iPhone, iPad o
+Mac, menú › Sincronización LAN › Buscar. El iPhone puede ser el punto de acceso personal al
+que se conecta el PC. La primera vez iOS pide permiso para buscar en la **red local**: acéptalo
+(si lo rechazaste, actívalo en Ajustes › Privacidad y seguridad › Red local › GuionStudio).
+
+La hace el módulo nativo `recursos/ios/GsLanPlugin.swift` (equivalente a `GsLanPlugin.java` de
+Android), que también genera las miniaturas ligeras de Medias.
+
+## Estado
+
 - **No probada en un dispositivo Apple real**: se ha comprobado la web simulando iOS en el
-  navegador (guardar, exportar, Carpeta madre, interfaz de móvil y de PC, márgenes del notch),
-  pero falta compilar en un Mac y probar en un iPhone, un iPad y un Mac de verdad.
+  navegador (guardar, exportar, Carpeta madre, interfaz de móvil y de PC, márgenes del notch,
+  pantalla de Sincronización LAN), pero falta compilar en un Mac y probar en un iPhone, un iPad
+  y un Mac de verdad. Si Xcode muestra algún error al compilar, abre un issue con el mensaje.
 
 ## Archivos de esta carpeta
 
@@ -99,6 +107,7 @@ iCloud Drive, AirDrop o un cable.
 | `empaquetar.sh` | Crea el zip del proyecto de Xcode listo para Releases |
 | `parches/movil.patch` | Ajustes móviles (copia de `../guionstudio-android/parches/android.patch`) |
 | `ajustes-ios.js` | Info.plist (app Archivos, nombre), icono, arranque y permiso para Mac |
+| `recursos/ios/*.swift` | Módulo nativo: Sincronización LAN y miniaturas de Medias |
 | `recursos/ios.css` | Márgenes seguros del notch, isla dinámica y barra de inicio |
 | `recursos/AppIcon-1024.png`, `recursos/Splash-2732.png` | Icono y pantalla de arranque |
 | `web/` | Proyecto de Capacitor; `web/ios/App` es el proyecto de Xcode |
