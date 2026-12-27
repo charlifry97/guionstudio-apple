@@ -11,6 +11,10 @@ Capacitor como app de iOS; en un Mac con Apple Silicon se abre con la interfaz d
 **Estado:** proyecto de Xcode listo, aún sin probar en un dispositivo Apple real. La
 Sincronización LAN todavía no está disponible en iOS.
 
-Cómo compilarla e instalarla (hace falta un Mac con Xcode): [LEEME.md](LEEME.md).
+**Descarga:** en [Releases](https://github.com/charlifry97/guionstudio-apple/releases/latest), el
+proyecto de Xcode ya preparado (`GuionStudio-Apple-<versión>-Xcode.zip`). Ábrelo en un Mac
+con Xcode, elige tu cuenta de Apple y pulsa ▶ para instalarla en tu iPhone, iPad o Mac.
+
+Instrucciones completas: [LEEME.md](LEEME.md).
 
 Licencia: GPL-3.0 o posterior (ver `COPYING`).

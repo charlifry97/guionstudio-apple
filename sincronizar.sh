@@ -29,6 +29,10 @@ fi
 find "$WEB/src" \( -name '*.ts' -o -name '*.tsx' \) ! -path '*/lib/androidBridge.ts' -print0 |
   xargs -0 perl -pi -e 's/\bisAndroidApp\b/isMobileApp/g'
 
+# web/src está en .gitignore (es una copia) y Tailwind no mira lo ignorado: se le indica
+perl -0pi -e 's/\@import "tailwindcss";\n(?!\@source)/\@import "tailwindcss";\n\@source ".\/**\/*.{ts,tsx}";\n/' "$WEB/src/index.css"
+grep -q '^@source' "$WEB/src/index.css" || { echo "No pude ajustar src/index.css"; exit 1; }
+
 # Pantalla completa con márgenes seguros (notch, isla dinámica, barra de inicio):
 # viewport-fit=cover, la clase gs-ios en cuanto carga la página y recursos/ios.css.
 cp "$AQUI/recursos/ios.css" "$WEB/public/ios.css"

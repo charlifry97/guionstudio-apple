@@ -14,9 +14,24 @@ ajustes para iOS y el proyecto de Xcode.
   publicar en la App Store o TestFlight.
 - **Node.js** 20 o más reciente en el Mac (`brew install node`).
 
-## Preparar el proyecto
+## Forma rápida: proyecto ya preparado
 
-Desde esta carpeta (en Linux o en el Mac):
+En [Releases](https://github.com/charlifry97/guionstudio-apple/releases/latest) descarga
+`GuionStudio-Apple-<versión>-Xcode.zip`, descomprímelo en el Mac y abre
+`web/ios/App/App.xcodeproj`. No hace falta Node ni nada más: sigue en
+«Instalar en el iPhone o iPad» (paso 2).
+
+## Preparar el proyecto desde el código
+
+Necesita el programa de escritorio al lado, en `../guionstudio`:
+
+```bash
+git clone https://github.com/charlifry97/GuionStudio.git guionstudio
+git clone https://github.com/charlifry97/guionstudio-apple.git
+cd guionstudio-apple
+```
+
+Después, desde esta carpeta (en Linux o en el Mac):
 
 ```bash
 ./sincronizar.sh
@@ -81,6 +96,7 @@ iCloud Drive, AirDrop o un cable.
 | Archivo | Para qué |
 | --- | --- |
 | `sincronizar.sh` | Copia el escritorio, aplica los ajustes y prepara Xcode |
+| `empaquetar.sh` | Crea el zip del proyecto de Xcode listo para Releases |
 | `parches/movil.patch` | Ajustes móviles (copia de `../guionstudio-android/parches/android.patch`) |
 | `ajustes-ios.js` | Info.plist (app Archivos, nombre), icono, arranque y permiso para Mac |
 | `recursos/ios.css` | Márgenes seguros del notch, isla dinámica y barra de inicio |
