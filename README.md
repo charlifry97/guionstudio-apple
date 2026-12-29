@@ -6,7 +6,8 @@ Capacitor como app de iOS.
 
 **¿Para Mac?** Usa mejor el `.dmg` de [GuionStudio para Mac](https://github.com/charlifry97/GuionStudio/releases/latest): se instala arrastrándolo a Aplicaciones, sin Xcode.
 
-- Escribe guiones con formato profesional, Historia, Escaleta, Medias y Carpeta madre.
+- Escribe guiones con formato profesional, Historia, Tablero, Personajes, Medias y Carpeta madre.
+- Colaboración: envía el guion por enlace, archivo o wifi, y decide qué aceptas de lo que te devuelven.
 - Exporta a PDF, Word, Final Draft, Fountain, HTML, RTF y texto.
 - Los proyectos quedan en la app **Archivos** › En mi iPhone › GuionStudio.
 - Sincronización LAN con el PC por wifi o punto de acceso personal, como en Android.

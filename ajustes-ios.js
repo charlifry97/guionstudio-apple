@@ -26,7 +26,7 @@ setKey('ITSAppUsesNonExemptEncryption', '<false/>');
 // del PC habla HTTP sin cifrar (solo en la red local, con código de emparejamiento)
 setKey(
   'NSLocalNetworkUsageDescription',
-  '<string>GuionStudio busca tu PC en la red local para sincronizar la Carpeta madre.</string>'
+  '<string>GuionStudio busca tu PC en la red local para sincronizar la Carpeta madre y para colaborar por wifi.</string>'
 );
 if (!xml.includes('<key>NSAppTransportSecurity</key>')) {
   xml = xml.replace(

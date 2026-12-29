@@ -73,7 +73,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>GuionStudio busca tu PC en la red local para sincronizar la Carpeta madre.</string>
+	<string>GuionStudio busca tu PC en la red local para sincronizar la Carpeta madre y para colaborar por wifi.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
