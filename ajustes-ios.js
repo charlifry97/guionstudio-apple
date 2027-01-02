@@ -36,8 +36,9 @@ if (!xml.includes('<key>NSAppTransportSecurity</key>')) {
 }
 fs.writeFileSync(plist, xml);
 
-// Módulo nativo propio (GsLan: Sincronización LAN y miniaturas de Medias), como el de Android
-const swiftFiles = ['GsLanPlugin.swift', 'MainViewController.swift'];
+// Módulos nativos propios, como los de Android: GsLan (Sincronización LAN y miniaturas de Medias) y GsGoogle (Entrar con Google).
+// El orden fija los identificadores del proyecto de Xcode: los nuevos van al final
+const swiftFiles = ['GsLanPlugin.swift', 'MainViewController.swift', 'GsGooglePlugin.swift'];
 for (const f of swiftFiles) fs.copyFileSync(path.join(__dirname, 'recursos', 'ios', f), path.join(appDir, f));
 // La app arranca con MainViewController, que registra el módulo
 const scene = path.join(appDir, 'SceneDelegate.swift');
@@ -97,4 +98,4 @@ if (fs.existsSync(pbx)) {
   }
   fs.writeFileSync(pbx, proj);
 }
-console.log('Ajustes de iOS aplicados (Archivos, nombre, icono, red local, módulo GsLan y Mac)');
+console.log('Ajustes de iOS aplicados (Archivos, nombre, icono, red local, módulos GsLan y GsGoogle, y Mac)');
